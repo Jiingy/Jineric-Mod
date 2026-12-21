@@ -11,48 +11,55 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipePropertySet;
 import net.minecraft.world.level.Level;
 
-public class CampfireScreenHandler extends AbstractContainerMenu implements ContainerListener {
-	private final Player player;
-	private final Container inventory;
+public class CampfireScreenHandler extends AbstractContainerMenu {
+	private final Container container;
 	private final Level level;
-	private final ContainerLevelAccess containerLevelAccess;
-	private final ContainerData containerData;
-	
+	private final ContainerData data;
+
 	public CampfireScreenHandler(int syncId, Inventory inventory) {
-		this(syncId, inventory, ContainerLevelAccess.NULL, new SimpleContainer(5), new SimpleContainerData(2));
+		this(syncId, inventory, ContainerLevelAccess.NULL, new SimpleContainer(5), new SimpleContainerData(8));
 	}
 	
-	public CampfireScreenHandler(int syncId, Inventory playerInventory, ContainerLevelAccess context, Container inventory, ContainerData containerData) {
+	public CampfireScreenHandler(
+			int syncId,
+			Inventory inventory,
+			ContainerLevelAccess context,
+			Container container,
+			ContainerData data
+	) {
 		super(JinericScreenHandlerType.CAMPFIRE_SCREEN_HANDLER, syncId);
-		checkContainerSize(inventory, 5);
-		checkContainerDataCount(containerData, 2);
-		this.inventory = inventory;
-		this.containerData = containerData;
-		this.player = playerInventory.player;
-		this.level = player.level();
-		this.containerLevelAccess = context;
-		
+		checkContainerSize(container, 5);
+		checkContainerDataCount(data, 8);
+		this.container = container;
+		this.data = data;
+		this.level = inventory.player.level();
 		//  Tinder Slot
-		for (int index = 0; index < 4; index++) {
+		for (int i = 0; i < 4; i++) {
 			//  4 Firing Slots
-			int logSlotIndex = index + 1;
+			int logSlotIndex = i + 1;
 			this.addSlot(
 					new CampfireLogSlog(
-							this, player, context, inventory, index,
+							this, inventory.player, context, container, i,
 							logSlotIndex == 1 || logSlotIndex == 4 ? 100 : 60, // X
 							logSlotIndex == 1 || logSlotIndex == 2 ? 55 : 15 // Y
 					)
 			);
 		}
-		//  TINDER SLOT
-		this.addSlot(new Slot(inventory, 4, 80, 35) {
+		//  Tinder Slot
+		this.addSlot(new Slot(container, 4, 80, 35) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.is(JinericItems.TINDER);
 			}
 		});
-		//  PLAYER SLOTS
-		this.addStandardInventorySlots(playerInventory, 8, 84);
+		//  Player Slots
+		this.addStandardInventorySlots(inventory, 8, 84);
+		this.addDataSlots(data);
+	}
+
+	// 0-3 cookTime	// 4-7 cookProgress
+	public final float getCookingPercent(int slot) {
+		return Math.clamp((float) this.data.get(slot + 4) / (float) this.data.get(slot), 0.0F, 1.0F);
 	}
 	
 	public boolean isCampfireRecipeItem(ItemStack itemStack) {
@@ -122,7 +129,7 @@ public class CampfireScreenHandler extends AbstractContainerMenu implements Cont
 	
 	@Override
 	public boolean stillValid(Player player) {
-		return this.inventory.stillValid(player);
+		return this.container.stillValid(player);
 	}
 	
 	private boolean isCampfireCookable(ItemStack checkedStack) {
@@ -134,19 +141,7 @@ public class CampfireScreenHandler extends AbstractContainerMenu implements Cont
 		return JinericScreenHandlerType.CAMPFIRE_SCREEN_HANDLER;
 	}
 	
-	@Override
-	public void removed(Player player) {
-		super.removed(player);
-		this.inventory.stopOpen(player);
-	}
-	
-	@Override
-	public void slotChanged(AbstractContainerMenu abstractContainerMenu, int i, ItemStack itemStack) {
-	
-	}
-	
-	@Override
-	public void dataChanged(AbstractContainerMenu abstractContainerMenu, int i, int j) {
-	
+	public int getTimes(int index) {
+		return this.data.get(index);
 	}
 }

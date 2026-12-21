@@ -12,8 +12,8 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -30,35 +30,44 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(CampfireBlockEntity.class)
 public abstract class ScreenForCampfireBlockEntityMixin extends BlockEntity implements Clearable, MenuProvider, Nameable, Container, JmCampfireBlockEntity {
 	//  VANILLA
-	@Shadow protected abstract void markUpdated();
-	@Shadow @Final private int[] cookingProgress;
-	@Shadow @Final private int[] cookingTime;
+	@Shadow @Final public int[] cookingProgress;
+	@Shadow @Final public int[] cookingTime;
 	@Shadow public abstract NonNullList<ItemStack> getItems();
-	//  MODDED
-	int[] cookingTimesCopy = new int[4];
-	int[] cookingTotalTimesCopy = new int[4];
-	//TOOD: ADD
-	@Nullable private Component name;
-	
+
 	@Unique
-	protected final SimpleContainerData simpleContainerData = new SimpleContainerData(4) {
+	protected final ContainerData dataAccess = new ContainerData() {
 		@Override
-		public int get(int index) {
-			return switch (index) {
-//				case 0 -> ScreenForCampfireBlockEntityMixin.this.cookingTimesCopy;
-//				case 1 -> (CampfireBlockEntity) (Object) ScreenForCampfireBlockEntityMixin.this.cookingTotalTimesCopy;
+		public int get(final int dataId) {
+            return switch (dataId) {
+				case 0 -> cookingTime[0];
+				case 1 -> cookingTime[1];
+				case 2 -> cookingTime[2];
+				case 3 -> cookingTime[3];
+				case 4 -> cookingProgress[0];
+				case 5 -> cookingProgress[1];
+				case 6 -> cookingProgress[2];
+				case 7 -> cookingProgress[3];
 				default -> 0;
-			};
-		}
-		
+            };
+        }
+
 		@Override
-		public void set(int index, int value) {
-		
+		public void set(int dataId, int value) {
+			switch (dataId) {
+				case 0: cookingTime[0] = value; break;
+				case 1: cookingTime[1] = value; break;
+				case 2: cookingTime[2] = value; break;
+				case 3: cookingTime[3] = value; break;
+				case 4: cookingProgress[0] = value; break;
+				case 5: cookingProgress[1] = value; break;
+				case 6: cookingProgress[2] = value; break;
+				case 7: cookingProgress[3] = value; break;
+			}
 		}
-		
+
 		@Override
 		public int getCount() {
-			return 2;
+			return 8;
 		}
 	};
 	
@@ -178,6 +187,7 @@ public abstract class ScreenForCampfireBlockEntityMixin extends BlockEntity impl
 	@Nullable
 	@Override
 	public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
+		return new CampfireScreenHandler(syncId, playerInventory, ContainerLevelAccess.create(this.level, this.getBlockPos()), (CampfireBlockEntity)(Object)this, this.dataAccess);
 	}
 	
 	@Override
