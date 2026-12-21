@@ -112,64 +112,22 @@ public abstract class ScreenForCampfireBlockEntityMixin extends BlockEntity impl
 	private static int addItemOnlyCookItems(NonNullList<ItemStack> instance, Operation<Integer> original) {
 		return 4;
 	}
-	
-	
+
+
 //  NEW METHODS
-	//  cookingTimes
-	@Unique
-	@Override
-	public int jineric$getCookingTime(int index) {
-		return cookingProgress[index];
-	}
-	
-	@Unique
-	@Override
-	public int[] jineric$getCookingTimes() {
-		return cookingProgress;
-	}
-	
-	@Unique
-	@Override
-	public void jineric$setCookingTimes(int time) {
-		for (int index : this.cookingProgress) {
-			this.jineric$setCookingTime(index, time);
-		}
-	}
-	
 	@Unique
 	@Override
 	public void jineric$setCookingTime(int index, int cookingTimes) {
 		this.cookingProgress[index] = cookingTimes;
 	}
-	//  cookingTotalTimes
-	@Unique
-	@Override
-	public int[] jineric$getCookingTotalTimes() {
-		return cookingTime;
-	}
-	
-	@Unique
-	@Override
-	public int jineric$getCookingTotalTime(int index) {
-		return cookingTime[index];
-	}
-	
-	@Unique
-	@Override
-	public void jineric$setCookingTotalTimes(int time) {
-		for (int index : this.cookingTime) {
-			this.jineric$setCookingTotalTime(index, time);
-		}
-	}
-	
+
 	@Unique
 	@Override
 	public void jineric$setCookingTotalTime(int index, int cookingTotalTimes) {
 		this.cookingTime[index] = cookingTotalTimes;
 	}
-	
-	
-	
+
+
 //  OVERRIDES
 	@Override
 	public int getContainerSize() {
@@ -220,12 +178,6 @@ public abstract class ScreenForCampfireBlockEntityMixin extends BlockEntity impl
 	@Nullable
 	@Override
 	public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-		return new CampfireScreenHandler(syncId, playerInventory, ContainerLevelAccess.create(this.level, this.getBlockPos()), (CampfireBlockEntity)(Object)this, this.simpleContainerData);
-	}
-	
-	@Override
-	public Component getName() {
-		return this.name != null ? this.name : Component.translatable("container.jineric.campfire");
 	}
 	
 	@Override
