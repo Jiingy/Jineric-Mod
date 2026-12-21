@@ -12,6 +12,8 @@ accessible	field	net/minecraft/world/level/block/entity/AbstractFurnaceBlockEnti
 accessible	field	net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity cookingTimer I
 accessible	field	net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity cookingTotalTime I
 accessible	field	net/minecraft/client/data/models/ItemModelGenerators$TrimMaterialData materialKey Lnet/minecraft/resources/ResourceKey;
+accessible  field   net/minecraft/world/level/block/entity/CampfireBlockEntity cookingProgress [I
+accessible  field   net/minecraft/world/level/block/entity/CampfireBlockEntity cookingTime [I
 
 #   Enum Extension
 transitive-extend-enum net/minecraft/client/renderer/blockentity/state/ChestRenderState$ChestMaterialType JINERIC_WOODEN_SPRUCE
