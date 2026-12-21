@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "jineric:item/fire_starter"
+    "layer0": "jineric:item/flint_fire_starter"
   }
 }

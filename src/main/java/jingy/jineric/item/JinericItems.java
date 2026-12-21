@@ -63,7 +63,7 @@ public class JinericItems {
 	public static final Item SMOOTH_DRIPSTONE_WALL = register(JinericBlocks.SMOOTH_DRIPSTONE_WALL);
 	public static final Item CHISELED_DRIPSTONE_BRICKS = register(JinericBlocks.CHISELED_DRIPSTONE_BRICKS);
 	public static final Item DRIPSTONE_BRICK_PILLAR = register(JinericBlocks.DRIPSTONE_BRICK_PILLAR);
-	
+
 	//TUFF
 	public static final Item SMOOTH_TUFF = register(JinericBlocks.SMOOTH_TUFF);
 	public static final Item SMOOTH_TUFF_STAIRS = register(JinericBlocks.SMOOTH_TUFF_STAIRS);
@@ -270,7 +270,8 @@ public class JinericItems {
 	public static final Item GOLDEN_BEETROOT = register("golden_beetroot", new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(1.2f).build()));
 	//MISC JINERIC
 	public static final Item SOUL_JACK_O_LANTERN = register(JinericBlocks.SOUL_JACK_O_LANTERN);
-	public static final Item FIRE_STARTER = register("fire_starter", BowDrillItem::new, new Item.Properties().stacksTo(1));
+	public static final Item WOODEN_FIRE_STARTER = register("wooden_fire_starter", FireStarter::new, new Item.Properties().stacksTo(1));
+	public static final Item FLINT_FIRE_STARTER = register("flint_fire_starter", FireStarter::new, new Item.Properties().stacksTo(1));
 	public static final Item TINDER = register(JinericBlocks.TINDER);
 	public static final Item CLAY_BRICK = register("clay_brick");
 

@@ -117,7 +117,8 @@ public class JinericModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(JinericItems.DEEPSLATE_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.AMETHYST_PICKAXE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.STONE_CRUCIBLE, ModelTemplates.FLAT_ITEM);
-		itemModelGenerator.generateFlatItem(JinericItems.FIRE_STARTER, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(JinericItems.WOODEN_FIRE_STARTER, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(JinericItems.FLINT_FIRE_STARTER, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.STONE_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.COPPER_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.IRON_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);

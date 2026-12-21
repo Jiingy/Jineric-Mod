@@ -3,14 +3,13 @@
   "category": "equipment",
   "key": {
     "L": "#minecraft:logs_that_burn",
-    "S": "minecraft:stick",
-    "s": "minecraft:string"
+    "S": "minecraft:stick"
   },
   "pattern": [
-    "sSs",
-    " L "
+    "S",
+    "L"
   ],
   "result": {
-    "id": "jineric:fire_starter"
+    "id": "jineric:wooden_fire_starter"
   }
 }

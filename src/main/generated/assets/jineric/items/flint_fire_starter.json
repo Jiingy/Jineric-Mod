@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "jineric:item/fire_starter"
+    "model": "jineric:item/flint_fire_starter"
   }
 }

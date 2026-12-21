@@ -313,13 +313,16 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.pattern("TT")
 						.unlockedBy("has_tinder_material", this.has(JinericItemTags.TINDER_MATERIALS))
 						.save(recipeOutput);
-				this.shaped(RecipeCategory.TOOLS, JinericItems.FIRE_STARTER)
-						.define('S', Items.STICK).define('s', Items.STRING).define('L', ItemTags.LOGS_THAT_BURN)
-						.pattern("sSs")
-						.pattern(" L ")
+				this.shaped(RecipeCategory.TOOLS, JinericItems.WOODEN_FIRE_STARTER)
+						.define('S', Items.STICK).define('L', ItemTags.LOGS_THAT_BURN)
+						.pattern("S")
+						.pattern("L")
 						.unlockedBy("has_flammable_log", this.has(ItemTags.LOGS_THAT_BURN))
 						.save(recipeOutput);
-
+				this.shapeless(RecipeCategory.TOOLS, JinericItems.FLINT_FIRE_STARTER)
+						.requires(Items.FLINT, 2)
+						.unlockedBy("has_flint", this.has(Items.FLINT))
+						.save(recipeOutput);
 				this.shaped(RecipeCategory.MISC, JinericItems.STONE_UPGRADE_SMITHING_TEMPLATE, 1)
 						.define('M', Items.SMOOTH_STONE).define('S', Items.STONE)
 						.define('W', JinericItemTags.WOODS).define('L', JinericItemTags.LOGS)

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:flint",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "jineric:flint_fire_starter"
+  }
+}

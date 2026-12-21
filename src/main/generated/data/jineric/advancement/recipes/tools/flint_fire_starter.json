@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_flammable_log": {
+    "has_flint": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:logs_that_burn"
+            "items": "minecraft:flint"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "jineric:fire_starter"
+        "recipe": "jineric:flint_fire_starter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_flammable_log"
+      "has_flint"
     ]
   ],
   "rewards": {
     "recipes": [
-      "jineric:fire_starter"
+      "jineric:flint_fire_starter"
     ]
   }
 }
