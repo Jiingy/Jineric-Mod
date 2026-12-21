@@ -78,7 +78,7 @@ public class JinericLanguageProvider extends FabricLanguageProvider {
 		builder.add("item.jineric.smithing_template.diamond_upgrade.base_slot_description", "Add iron armor, weapon, or tool");
 		builder.add("item.jineric.smithing_template.diamond_upgrade.additions_slot_description", "Add Diamond");
 		builder.add("item.level", "Level: %s / %s");
-		builder.add("item.level.max", "Level: Max");
+		builder.add("item.level.max", "Level: Max (+15% Boost)");
 			//  GUI
 		builder.add("gui.jineric.recipe_book.toggle_recipes.foundry_smeltable", "Showing Smeltable");
 		builder.add("gui.jineric.recipe_book.toggle_recipes.refinable", "Showing Refinable");
