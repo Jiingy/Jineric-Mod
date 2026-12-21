@@ -27,19 +27,14 @@ public class JmArmorMaterials {
 			JmEquipmentAssetKeys.EMERALD
 	);
 	
-	private static Map<ArmorType, Integer> createDefenseMap(int bootsDefense, int leggingsDefense, int chestplateDefense, int helmetDefense, int bodyDefense) {
+	private static Map<ArmorType, Integer> createDefenseMap(int boots, int leggings, int chestplate, int helmet, int body) {
 		return Maps.newEnumMap(
 				Map.of(
-						ArmorType.BOOTS,
-						bootsDefense,
-						ArmorType.LEGGINGS,
-						leggingsDefense,
-						ArmorType.CHESTPLATE,
-						chestplateDefense,
-						ArmorType.HELMET,
-						helmetDefense,
-						ArmorType.BODY,
-						bodyDefense
+						ArmorType.BOOTS, boots,
+						ArmorType.LEGGINGS, leggings,
+						ArmorType.CHESTPLATE, chestplate,
+						ArmorType.HELMET, helmet,
+						ArmorType.BODY, body
 				)
 		);
 	}
