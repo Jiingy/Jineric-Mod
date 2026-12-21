@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 import java.util.List;
 
@@ -56,10 +57,24 @@ public class CampfireScreen extends AbstractContainerScreen<CampfireScreenHandle
 		int x = this.leftPos;
 		int y = (this.height - this.imageHeight) / 2;
 		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
-		this.logSlotIcon0.extractRenderState(this.menu, graphics, a, this.leftPos, this.topPos);
-		this.logSlotIcon1.extractRenderState(this.menu, graphics, a, this.leftPos, this.topPos);
-		this.logSlotIcon2.extractRenderState(this.menu, graphics, a, this.leftPos, this.topPos);
-		this.logSlotIcon3.extractRenderState(this.menu, graphics, a, this.leftPos, this.topPos);
+		this.logSlotIcon0.extractRenderState(this.menu, graphics, a, x, this.topPos);
+		this.logSlotIcon1.extractRenderState(this.menu, graphics, a, x, this.topPos);
+		this.logSlotIcon2.extractRenderState(this.menu, graphics, a, x, this.topPos);
+		this.logSlotIcon3.extractRenderState(this.menu, graphics, a, x, this.topPos);
+		if (this.menu instanceof CampfireScreenHandler screenHandler) {
+
+			for (int i = 0; i < 4; i++) {
+				Slot slot = screenHandler.getSlot(i);
+				if (screenHandler.getTimes(i + 4) < screenHandler.getTimes(i) && screenHandler.getSlot(i).hasItem()) {
+					graphics.blitSprite(
+							RenderPipelines.GUI_TEXTURED, JinericMain.ofJineric("container/cooking_highlight"),
+							x + slot.x, this.topPos + slot.y,
+							16, (int) (screenHandler.getCookingPercent(i) * 16) + 1,
+							1.0F
+					);
+				}
+			}
+		}
 	}
 
 	@Override
