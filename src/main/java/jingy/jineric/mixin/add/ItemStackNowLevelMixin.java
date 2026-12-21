@@ -51,9 +51,11 @@ public abstract class ItemStackNowLevelMixin implements JmItemStack, DataCompone
 	private void disableDamage(ItemStack instance, int amount, ServerLevel level, @Nullable ServerPlayer player, Consumer<Item> onBreak, Operation<Void> original) {
 		if (instance.jineric$isUpgradable()) {
 			int itemLevel = instance.jineric$getLevel();
-			if (JmConfig.MODE_UPGRADE) {
-				if (itemLevel < instance.jineric$getMaxLevel()) {
-					this.level(itemLevel, amount, level, player);
+			int maxItemLevel = instance.jineric$getMaxLevel();
+			if (itemLevel < maxItemLevel) {
+				this.level(itemLevel, amount, level, player);
+				if (itemLevel + 1 == maxItemLevel && player != null) {
+					level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.75f, 1.333f);
 				}
 			}
 		} else {
