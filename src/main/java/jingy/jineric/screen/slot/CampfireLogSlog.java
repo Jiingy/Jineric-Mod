@@ -52,12 +52,14 @@ public class CampfireLogSlog extends Slot {
 					Optional<RecipeHolder<CampfireCookingRecipe>> optional = serverWorld.recipeAccess().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(newStack), world);
 					this.emitUpdates(serverWorld, pos, campfireBlockEntity);
 					
-					if (optional.isEmpty() || newStack.isEmpty()) {
+					if (optional.isEmpty()
+							|| newStack.isEmpty()
+							&& !campfireBlockEntity.placeFood(serverWorld, this.player, newStack)
+					) {
 						return;
 					}
 					((JmCampfireBlockEntity)campfireBlockEntity).jineric$setCookingTotalTime(index, ((CampfireCookingRecipe)((RecipeHolder<?>)optional.get()).value()).cookingTime());
 					((JmCampfireBlockEntity)campfireBlockEntity).jineric$setCookingTime(index, 0);
-					campfireBlockEntity.getItems().set(index, newStack);
 				}
 			}
 		});
