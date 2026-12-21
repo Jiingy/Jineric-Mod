@@ -376,7 +376,16 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.CLAY_BALL), this.has(Items.CLAY_BALL))
 						.save(recipeOutput, "clay_ball_from_clay_brick");
 
-				//  -> Vanilla
+				this.shaped(RecipeCategory.DECORATIONS, Items.TORCH)
+						.define('C', Items.CHARCOAL)
+						.define('S', Items.STICK)
+						.pattern("C")
+						.pattern("S")
+						.unlockedBy(getHasName(Items.CHARCOAL), this.has(Items.CHARCOAL))
+						.save(recipeOutput, getItemName(Items.TORCH) + "_from_charcoal");
+
+
+				//	VANILLA
 				this.shapeless(RecipeCategory.MISC, Items.STRING, 4)
 						.requires(ItemTags.WOOL)
 						.unlockedBy("has_wool", this.has(ItemTags.WOOL))
@@ -392,12 +401,11 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.save(recipeOutput, replaceVanilla(Blocks.SMITHING_TABLE));
 				this.shaped(RecipeCategory.DECORATIONS, Blocks.TORCH, 2)
 						.define('S', Items.STICK)
-						.define('C', Ingredient.of(Items.COAL, Items.CHARCOAL))
+						.define('C', Ingredient.of(Items.COAL))
 						.pattern("C")
 						.pattern("S")
-						.unlockedBy("has_coal", this.has(ItemTags.COALS))
+						.unlockedBy("has_coal", this.has(Items.COAL))
 						.save(recipeOutput, replaceVanilla(Items.TORCH));
-
                 this.shaped(RecipeCategory.BUILDING_BLOCKS, Blocks.STONE_BRICKS, 4)
                         .define('S', JinericBlocks.POLISHED_STONE)
                         .pattern("SS")

@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": [
-      "minecraft:coal",
-      "minecraft:charcoal"
-    ],
+    "C": "minecraft:coal",
     "S": "minecraft:stick"
   },
   "pattern": [
