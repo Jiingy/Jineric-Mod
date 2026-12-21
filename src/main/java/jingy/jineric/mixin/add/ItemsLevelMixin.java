@@ -1,5 +1,6 @@
 package jingy.jineric.mixin.add;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -36,6 +37,14 @@ public abstract class ItemsLevelMixin implements FeatureElement, ItemLike, Fabri
 		} else {
 			original.call(instance, amount, owner, slot);
 		}
+	}
+
+	@ModifyReturnValue(
+			method = "getDestroySpeed",
+			at = @At("RETURN")
+	)
+	private float increaseSpeedOnMaxLevel(float original, final ItemStack itemStack, final BlockState state) {
+		return itemStack.jineric$getLevel() < itemStack.jineric$getMaxLevel() ? original : original + (original * 0.15F);
 	}
 	
 	@WrapOperation(// Uses an item's level instead of damage for the bar rendering
