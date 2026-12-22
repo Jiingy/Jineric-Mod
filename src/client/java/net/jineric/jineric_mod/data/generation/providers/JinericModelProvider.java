@@ -126,6 +126,7 @@ public class JinericModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(JinericItems.GOLD_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.DIAMOND_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(JinericItems.BREATHING_ROD, ModelTemplates.FLAT_HANDHELD_ROD_ITEM);
+		itemModelGenerator.generateFlatItem(JinericItems.STONE, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}
 	
 	//TODO: 26.2 Fix
