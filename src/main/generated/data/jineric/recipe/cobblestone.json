@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone",
+    "jineric:stone"
+  ],
+  "result": {
+    "id": "minecraft:cobblestone"
+  }
+}
