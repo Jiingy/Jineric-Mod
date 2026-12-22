@@ -25,7 +25,7 @@
     "add.ScreenForCampfireBlockMixin",
     "add.ServerPlayerMixin",
     "add.ToolMaterialMaxLevelMixin",
-    "change.AbstractFurnaceCrackOnUseMixin",
+    "change.AbstractFurnaceBlockEntityMixin",
     "change.BellBlockShapeMixin",
     "change.BlockSoundsMixin",
     "change.CropBlockStrengthMixin",
