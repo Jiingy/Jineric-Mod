@@ -2,5 +2,6 @@
    "block.minecraft.clay": "Block of Clay",
    "block.minecraft.grass_block": "Patch of Grass",
    "block.minecraft.cobblestone":  "Block of Stones",
+   "block.minecraft.stone": "Stone Block",
    "container.chestDouble": "Double Chest"
 }
