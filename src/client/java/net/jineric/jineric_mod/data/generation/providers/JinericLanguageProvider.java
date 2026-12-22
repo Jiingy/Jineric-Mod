@@ -62,6 +62,7 @@ public class JinericLanguageProvider extends FabricLanguageProvider {
 		builder.add(JinericItems.DIAMOND_UPGRADE_SMITHING_TEMPLATE, "Diamond Upgrade");
 		builder.add(JinericItems.WOODEN_FIRE_STARTER, "Wooden Fire Starter");
 		builder.add(JinericItems.FLINT_FIRE_STARTER, "Flint Fire Starter");
+		builder.add(JinericItems.STONE, "Stone");
 		builder.add("item.jineric.smithing_template.stone_upgrade.applies_to", "Stone Equipment");
 		builder.add("item.jineric.smithing_template.copper_upgrade.applies_to", "Copper Equipment");
 		builder.add("item.jineric.smithing_template.iron_upgrade.applies_to", "Iron Equipment");
