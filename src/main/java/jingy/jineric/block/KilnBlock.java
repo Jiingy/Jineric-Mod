@@ -33,7 +33,7 @@ public class KilnBlock extends AbstractFurnaceBlock {
 	}
 
 	@Override
-	public @org.jspecify.annotations.Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
+	public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
 		return createFurnaceTicker(level, type, JinericBlockEntityType.KILN);
 	}
 
