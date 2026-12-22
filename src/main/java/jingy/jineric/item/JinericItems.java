@@ -8,6 +8,7 @@ import jingy.jineric.item.equipment.JmEquipmentAssetKeys;
 import jingy.jineric.item.equipment.JmToolMaterials;
 import jingy.jineric.item.template.JmSmithingTemplateItem;
 import jingy.jineric.references.JmBlockItemIds;
+import jingy.jineric.references.JmItemIds;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -328,6 +329,7 @@ public class JinericItems {
 	public static final Item DEEPSLATE_PICKAXE = register("deepslate_pickaxe", new Item.Properties().pickaxe(JmToolMaterials.DEEPSLATE, 1.0F, -2.8F));
 	public static final Item AMETHYST_PICKAXE = register("amethyst_pickaxe", new Item.Properties().pickaxe(JmToolMaterials.AMETHYST, 1.0F, -2.8F));
 	public static final Item BREATHING_ROD = register("breathing_rod", properties -> new BreathingRodItem(properties.stacksTo(1).attributes(BreathingRodItem.buildAttributes(0.5f))));
+	public static final Item STONE = register(JmItemIds.STONE, SnowballItem::new, new Item.Properties().useCooldown(0.75f));
 
 	//TEMPLATES
 	public static final Item STONE_UPGRADE_SMITHING_TEMPLATE = register("stone_upgrade_smithing_template",
