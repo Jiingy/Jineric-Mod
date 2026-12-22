@@ -327,6 +327,7 @@ public class JinericItems {
 	public static final Item FLINT_PICKAXE = register("flint_pickaxe", new Item.Properties().pickaxe(JmToolMaterials.FLINT, 1.0F, -2.8F));
 	public static final Item DEEPSLATE_PICKAXE = register("deepslate_pickaxe", new Item.Properties().pickaxe(JmToolMaterials.DEEPSLATE, 1.0F, -2.8F));
 	public static final Item AMETHYST_PICKAXE = register("amethyst_pickaxe", new Item.Properties().pickaxe(JmToolMaterials.AMETHYST, 1.0F, -2.8F));
+	public static final Item BREATHING_ROD = register("breathing_rod", properties -> new BreathingRodItem(properties.stacksTo(1).attributes(BreathingRodItem.buildAttributes(0.5f))));
 
 	//TEMPLATES
 	public static final Item STONE_UPGRADE_SMITHING_TEMPLATE = register("stone_upgrade_smithing_template",

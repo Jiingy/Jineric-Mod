@@ -386,7 +386,13 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.pattern("S")
 						.unlockedBy(getHasName(Items.CHARCOAL), this.has(Items.CHARCOAL))
 						.save(recipeOutput, getItemName(Items.TORCH) + "_from_charcoal");
-
+				this.shaped(RecipeCategory.TOOLS, JinericItems.BREATHING_ROD)
+						.define('S', Items.SUGAR_CANE)
+						.pattern("SS")
+						.pattern("SS")
+						.pattern("SS")
+						.unlockedBy("has_sugar_cane", this.has(Items.SUGAR_CANE))
+						.save(recipeOutput);
 
 				//	VANILLA
 				this.shapeless(RecipeCategory.MISC, Items.STRING, 4)
