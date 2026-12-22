@@ -290,7 +290,7 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy("has_iron_nugget", this.has(Items.IRON_NUGGET))
 						.unlockedBy("has_iron_ingot", this.has(Items.IRON_INGOT))
 						.save(recipeOutput);
-				this.shaped(RecipeCategory.DECORATIONS, JinericBlocks.REFINERY)
+				this.shaped(RecipeCategory.DECORATIONS, JinericBlocks.KILN)
 						.define('B', Blocks.BRICKS)
 						.define('b', Items.BRICK)
 						.define('C', JinericBlocks.CHARCOAL_BLOCK)

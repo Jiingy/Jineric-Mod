@@ -80,6 +80,7 @@ public class JmBlockItemIds {
     public static final BlockItemId PACKED_ICE_WALL = create("packed_ice_wall");
     public static final BlockItemId REDSTONE_CAMPFIRE = create("redstone_campfire");
     public static final BlockItemId SOUL_JACK_O_LANTERN = create("soul_jack_o_lantern");
+    public static final BlockItemId KILN = create("kiln");
 
     private static WeatheringCopperCollection<BlockItemId> createSimpleCopper(final String baseName) {
         return WeatheringCopperCollection.prefixWithState(WeatheringCopperCollection.create(baseName)).map(JmBlockItemIds::create);

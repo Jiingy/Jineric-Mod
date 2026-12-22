@@ -73,8 +73,8 @@ public class JinericBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
 						JmBlockItemIds.CUT_COPPER_WALL.waxed().exposed(),
 						JmBlockItemIds.CUT_COPPER_WALL.waxed().weathered(),
 						JmBlockItemIds.CUT_COPPER_WALL.waxed().oxidized()
-				);;
-		this.builder(BlockTags.INCORRECT_FOR_WOODEN_TOOL)
+				);
+        this.builder(BlockTags.INCORRECT_FOR_WOODEN_TOOL)
 				.add(JmBlockItemIds.CUT_COPPER_WALL.weathering().unaffected(),
 						JmBlockItemIds.CUT_COPPER_WALL.weathering().exposed(),
 						JmBlockItemIds.CUT_COPPER_WALL.weathering().weathered(),
@@ -110,6 +110,7 @@ public class JinericBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
 				.add(JmBlockItemIds.DRIPSTONE_BRICK_PILLAR)
 				.add(JmBlockItemIds.REDSTONE_LANTERN)
 				.add(JmBlockItemIds.REFINERY)
+				.add(JmBlockItemIds.KILN)
 				.add(
 						JmBlockItemIds.CUT_COPPER_WALL.weathering().unaffected(),
 						JmBlockItemIds.CUT_COPPER_WALL.weathering().exposed(),
