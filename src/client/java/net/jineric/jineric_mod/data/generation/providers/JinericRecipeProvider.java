@@ -394,6 +394,7 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy("has_sugar_cane", this.has(Items.SUGAR_CANE))
 						.save(recipeOutput);
 				this.threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, Items.COBBLESTONE, JinericItems.STONE);
+				this.firingBlock(Items.COBBLESTONE, Items.STONE, 0.1f);
 
 				//	VANILLA
 				this.shapeless(RecipeCategory.MISC, Items.STRING, 4)
