@@ -48,6 +48,7 @@ public class JinericBlockLootTableProvider extends FabricBlockLootSubProvider {
 	public void genUniqueDrops() {
 		this.dropSelf(JinericBlocks.TUFF_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.REFINERY);
+		this.dropSelf(JinericBlocks.KILN);
 		this.dropSelf(JinericBlocks.STONE_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.DRIPSTONE_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.BLAZE_ROD_BLOCK);
