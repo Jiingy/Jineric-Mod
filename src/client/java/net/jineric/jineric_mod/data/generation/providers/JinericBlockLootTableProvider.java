@@ -3,6 +3,7 @@ package net.jineric.jineric_mod.data.generation.providers;
 import com.google.common.collect.ImmutableMap;
 import jingy.jineric.block.JinericBlocks;
 import jingy.jineric.data.family.JinericBlockFamilyVariants;
+import jingy.jineric.item.JinericItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
@@ -67,6 +68,7 @@ public class JinericBlockLootTableProvider extends FabricBlockLootSubProvider {
 		this.dropSelf(JinericBlocks.STONE_CRUCIBLE);
 		this.dropSelf(JinericBlocks.TINDER);
 		this.add(Blocks.CLAY, block -> this.createClayDrops(block));
+		this.add(Blocks.STONE, block -> this.createSingleItemTableWithSilkTouch(block, JinericItems.STONE, UniformGenerator.between(1.0f, 3.0f)));
 	}
 
 	public LootTable.Builder createClayDrops(final Block block) {
