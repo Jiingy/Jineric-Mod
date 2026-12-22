@@ -67,6 +67,7 @@ public class JinericModelProvider extends FabricModelProvider {
 		bmg.createTrivialBlock(JinericBlocks.PAPER_BLOCK, TexturedModel.COLUMN);
 		bmg.createTrivialBlock(JinericBlocks.BLAZE_ROD_BLOCK, TexturedModel.COLUMN);
 		bmg.createFurnace(JinericBlocks.REFINERY, TexturedModel.ORIENTABLE_ONLY_TOP);
+		bmg.createFurnace(JinericBlocks.KILN, TexturedModel.ORIENTABLE_ONLY_TOP);
 		bmg.createCampfires(JinericBlocks.REDSTONE_CAMPFIRE);
 		bmg.createLantern(JinericBlocks.REDSTONE_LANTERN);
 		bmg.registerSimpleTintedItemModel(JinericBlocks.GRASS_BLOCK, ModelLocationUtils.getModelLocation(JinericBlocks.GRASS_BLOCK), new GrassColorSource());
