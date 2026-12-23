@@ -68,6 +68,8 @@ public class JinericItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
 		this.builder(JinericItemTags.LOGS_AND_WOODS)
 				.forceAddTag(JinericItemTags.LOGS)
 				.forceAddTag(JinericItemTags.WOODS);
+		this.builder(JinericItemTags.REPAIRS_KILN)
+				.add(JmItemIds.BRICK);
 				
 		//  Vanilla
 //		this.getOrCreateTagBuilder(ItemTags.LOGS_THAT_BURN);
