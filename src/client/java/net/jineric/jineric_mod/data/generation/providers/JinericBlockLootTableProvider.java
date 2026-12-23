@@ -4,9 +4,13 @@ import com.google.common.collect.ImmutableMap;
 import jingy.jineric.block.JinericBlocks;
 import jingy.jineric.data.family.JinericBlockFamilyVariants;
 import jingy.jineric.item.JinericItems;
+import jingy.jineric.world.level.block.state.properties.Deterioration;
+import jingy.jineric.world.level.block.state.properties.JmBlockStateProperties;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamilies;
@@ -17,11 +21,12 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
-import net.minecraft.world.level.storage.loot.functions.LimitCount;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.functions.*;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -49,7 +54,7 @@ public class JinericBlockLootTableProvider extends FabricBlockLootSubProvider {
 	public void genUniqueDrops() {
 		this.dropSelf(JinericBlocks.TUFF_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.REFINERY);
-		this.dropSelf(JinericBlocks.KILN);
+		this.add(JinericBlocks.KILN, block -> this.createDeterioratingDrop(block));
 		this.dropSelf(JinericBlocks.STONE_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.DRIPSTONE_BRICK_PILLAR);
 		this.dropSelf(JinericBlocks.BLAZE_ROD_BLOCK);
@@ -69,6 +74,22 @@ public class JinericBlockLootTableProvider extends FabricBlockLootSubProvider {
 		this.dropSelf(JinericBlocks.TINDER);
 		this.add(Blocks.CLAY, block -> this.createClayDrops(block));
 		this.add(Blocks.STONE, block -> this.createSingleItemTableWithSilkTouch(block, JinericItems.STONE, UniformGenerator.between(1.0f, 3.0f)));
+	}
+
+	private LootTable.Builder createDeterioratingDrop(final Block drop) {
+		LootPool.Builder lootPoolBuilder = LootPool.lootPool()
+				.setRolls(ConstantValue.exactly(1.0f))
+				.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME))
+				.add(LootItem.lootTableItem(drop)
+//						.apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY).include(DataComponents.ITEM_NAME))
+						.apply(CopyBlockState.copyState(drop).copy(JmBlockStateProperties.DETERIORATION))
+						.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(drop)
+								.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(JmBlockStateProperties.DETERIORATION, Deterioration.NONE))
+								.invert()
+						)
+						.otherwise(LootItem.lootTableItem(drop))
+				);
+		return LootTable.lootTable().withPool(this.applyExplosionCondition(drop, lootPoolBuilder));
 	}
 
 	public LootTable.Builder createClayDrops(final Block block) {

@@ -9,8 +9,47 @@
       ],
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "jineric:kiln"
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "block": "jineric:kiln",
+                    "condition": "minecraft:block_state_property",
+                    "properties": {
+                      "deterioration": "none"
+                    }
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "block": "jineric:kiln",
+                  "function": "minecraft:copy_state",
+                  "properties": [
+                    "deterioration"
+                  ]
+                }
+              ],
+              "name": "jineric:kiln"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "jineric:kiln"
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "function": "minecraft:copy_components",
+          "include": [
+            "minecraft:custom_name"
+          ],
+          "source": "block_entity"
         }
       ],
       "rolls": 1.0
