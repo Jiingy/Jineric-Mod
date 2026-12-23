@@ -1,9 +1,9 @@
 package jingy.jineric.mixin.change;
 
 import jingy.jineric.block.KilnBlock;
-import jingy.jineric.block.entity.KilnBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,14 +22,11 @@ public class AbstractFurnaceBlockEntityMixin {
             )
     )
     private static void deteriorateBlockOnCook(ServerLevel level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity entity, CallbackInfo ci) {
-        if (entity instanceof KilnBlockEntity kilnBlockEntity) {
-            BlockState newBlockState = KilnBlock.damage(kilnBlockEntity.getBlockState());
-            if (newBlockState == null) {
-                level.removeBlock(pos, false);
-                level.levelEvent(1029, pos, 0);
-            } else {
-                level.setBlock(pos, newBlockState, 2);
-                level.levelEvent(1030, pos, 0);
+        if (state.getBlock() instanceof KilnBlock kilnBlock) {
+            RandomSource random = level.getRandom();
+            System.out.println(random.nextInt(3));
+            if (random.nextInt(4) == 1) {
+                kilnBlock.updateState(state, pos, level, true);
             }
         }
     }
