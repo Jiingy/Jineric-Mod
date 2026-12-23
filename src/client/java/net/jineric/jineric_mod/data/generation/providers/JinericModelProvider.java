@@ -16,6 +16,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
@@ -36,13 +37,16 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.createSimpleBlock;
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
 public class JinericModelProvider extends FabricModelProvider {
-	private BiConsumer<Identifier, ModelInstance> modelOutput;
+	public Consumer<BlockModelDefinitionGenerator> blockStateOutput;
 	private ItemModelOutput itemModelOutput;
+	private BiConsumer<Identifier, ModelInstance> modelOutput;
+
 
 	public JinericModelProvider(FabricPackOutput output) {
 		super(output);
@@ -52,6 +56,7 @@ public class JinericModelProvider extends FabricModelProvider {
 	public void generateBlockStateModels(BlockModelGenerators bmg) {
 		this.modelOutput = bmg.modelOutput;
 		this.itemModelOutput = bmg.itemModelOutput;
+		this.blockStateOutput = bmg.blockStateOutput;
 		this.registerBlockFamilyModels(bmg);
 		this.registerWoodSetModels(bmg);
 		bmg.createTrivialCube(JinericBlocks.PRISMARINE_CRYSTAL_BLOCK);
