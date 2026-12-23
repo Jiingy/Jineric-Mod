@@ -12,7 +12,7 @@ public class JinericItemTags {
 	public static final TagKey<Item> WOODEN_LADDERS = registerItemTag("wooden_ladders");
 	public static final TagKey<Item> WOODEN_TRAPPED_CHESTS = registerItemTag("wooden_trapped_chests");
 	public static final TagKey<Item> TINDER_MATERIALS = registerItemTag("tinder_materials");
-	
+	public static final TagKey<Item> REPAIRS_KILN = registerItemTag("repairs_kiln");
 	public static final TagKey<Item> REPAIRS_WOODEN_ARMOR = registerItemTag("repairs_wooden_armor");
 	public static final TagKey<Item> REPAIRS_EMERALD_ARMOR = registerItemTag("repairs_emerald_armor");
 	public static final TagKey<Item> WOODEN_EQUIPMENT = registerItemTag("wooden_equipment");
@@ -27,18 +27,16 @@ public class JinericItemTags {
 	public static final TagKey<Item> UPGRADES_IRON_EQUIPMENT = registerItemTag("upgrades_iron_equipment");
 	public static final TagKey<Item> UPGRADES_GOLD_EQUIPMENT = registerItemTag("upgrades_gold_equipment");
 	public static final TagKey<Item> UPGRADES_EMERALD_EQUIPMENT = registerItemTag("upgrades_emerald_equipment");
-	
 	public static final TagKey<Item> ARMOR = registerItemTag("armor");
 	public static final TagKey<Item> STONE_EQUIPMENT_MATERIALS = registerItemTag("stone_equipment_materials");
 	public static final TagKey<Item> EMERALD_TOOL_MATERIALS = registerItemTag("emerald_tool_materials");
-	
 	//  Vanilla
 	public static final TagKey<Item> CUT_COPPER = registerItemTag("cut_copper");
 	public static final TagKey<Item> LOGS_AND_WOODS = registerItemTag("logs_and_woods");
 	public static final TagKey<Item> LOGS = registerItemTag("logs");
 	public static final TagKey<Item> WOODS = registerItemTag("woods");
-	
-	private static TagKey<Item> registerItemTag(String id) {
+
+    private static TagKey<Item> registerItemTag(String id) {
 		return TagKey.create(BuiltInRegistries.ITEM.key(), JinericMain.ofJineric(id));
 	}
 	
