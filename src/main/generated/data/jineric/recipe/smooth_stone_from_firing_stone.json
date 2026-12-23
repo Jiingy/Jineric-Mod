@@ -1,0 +1,10 @@
+{
+  "type": "jineric:firing",
+  "category": "blocks",
+  "cookingtime": 800,
+  "experience": 0.1,
+  "ingredient": "minecraft:stone",
+  "result": {
+    "id": "minecraft:smooth_stone"
+  }
+}

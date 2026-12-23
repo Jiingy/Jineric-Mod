@@ -395,6 +395,7 @@ public class JinericRecipeProvider extends FabricRecipeProvider {
 						.save(recipeOutput);
 				this.threeByThreePacker(RecipeCategory.BUILDING_BLOCKS, Items.COBBLESTONE, JinericItems.STONE);
 				this.firingBlock(Items.COBBLESTONE, Items.STONE, 0.1f);
+				this.firingBlock(Items.STONE, Items.SMOOTH_STONE, 0.1f);
 
 				//	VANILLA
 				this.shapeless(RecipeCategory.MISC, Items.STRING, 4)
