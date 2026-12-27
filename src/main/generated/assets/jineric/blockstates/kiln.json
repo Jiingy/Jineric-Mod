@@ -1,33 +1,123 @@
 {
   "variants": {
-    "facing=east,lit=false": {
+    "deterioration=chipped,facing=east,lit=false": {
+      "model": "jineric:block/kiln_chipped",
+      "y": 90
+    },
+    "deterioration=chipped,facing=east,lit=true": {
+      "model": "jineric:block/kiln_chipped_on",
+      "y": 90
+    },
+    "deterioration=chipped,facing=north,lit=false": {
+      "model": "jineric:block/kiln_chipped"
+    },
+    "deterioration=chipped,facing=north,lit=true": {
+      "model": "jineric:block/kiln_chipped_on"
+    },
+    "deterioration=chipped,facing=south,lit=false": {
+      "model": "jineric:block/kiln_chipped",
+      "y": 180
+    },
+    "deterioration=chipped,facing=south,lit=true": {
+      "model": "jineric:block/kiln_chipped_on",
+      "y": 180
+    },
+    "deterioration=chipped,facing=west,lit=false": {
+      "model": "jineric:block/kiln_chipped",
+      "y": 270
+    },
+    "deterioration=chipped,facing=west,lit=true": {
+      "model": "jineric:block/kiln_chipped_on",
+      "y": 270
+    },
+    "deterioration=cracked,facing=east,lit=false": {
+      "model": "jineric:block/kiln_cracked",
+      "y": 90
+    },
+    "deterioration=cracked,facing=east,lit=true": {
+      "model": "jineric:block/kiln_cracked_on",
+      "y": 90
+    },
+    "deterioration=cracked,facing=north,lit=false": {
+      "model": "jineric:block/kiln_cracked"
+    },
+    "deterioration=cracked,facing=north,lit=true": {
+      "model": "jineric:block/kiln_cracked_on"
+    },
+    "deterioration=cracked,facing=south,lit=false": {
+      "model": "jineric:block/kiln_cracked",
+      "y": 180
+    },
+    "deterioration=cracked,facing=south,lit=true": {
+      "model": "jineric:block/kiln_cracked_on",
+      "y": 180
+    },
+    "deterioration=cracked,facing=west,lit=false": {
+      "model": "jineric:block/kiln_cracked",
+      "y": 270
+    },
+    "deterioration=cracked,facing=west,lit=true": {
+      "model": "jineric:block/kiln_cracked_on",
+      "y": 270
+    },
+    "deterioration=none,facing=east,lit=false": {
       "model": "jineric:block/kiln",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "deterioration=none,facing=east,lit=true": {
       "model": "jineric:block/kiln_on",
       "y": 90
     },
-    "facing=north,lit=false": {
+    "deterioration=none,facing=north,lit=false": {
       "model": "jineric:block/kiln"
     },
-    "facing=north,lit=true": {
+    "deterioration=none,facing=north,lit=true": {
       "model": "jineric:block/kiln_on"
     },
-    "facing=south,lit=false": {
+    "deterioration=none,facing=south,lit=false": {
       "model": "jineric:block/kiln",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "deterioration=none,facing=south,lit=true": {
       "model": "jineric:block/kiln_on",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "deterioration=none,facing=west,lit=false": {
       "model": "jineric:block/kiln",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "deterioration=none,facing=west,lit=true": {
       "model": "jineric:block/kiln_on",
+      "y": 270
+    },
+    "deterioration=shattered,facing=east,lit=false": {
+      "model": "jineric:block/kiln_shattered",
+      "y": 90
+    },
+    "deterioration=shattered,facing=east,lit=true": {
+      "model": "jineric:block/kiln_shattered_on",
+      "y": 90
+    },
+    "deterioration=shattered,facing=north,lit=false": {
+      "model": "jineric:block/kiln_shattered"
+    },
+    "deterioration=shattered,facing=north,lit=true": {
+      "model": "jineric:block/kiln_shattered_on"
+    },
+    "deterioration=shattered,facing=south,lit=false": {
+      "model": "jineric:block/kiln_shattered",
+      "y": 180
+    },
+    "deterioration=shattered,facing=south,lit=true": {
+      "model": "jineric:block/kiln_shattered_on",
+      "y": 180
+    },
+    "deterioration=shattered,facing=west,lit=false": {
+      "model": "jineric:block/kiln_shattered",
+      "y": 270
+    },
+    "deterioration=shattered,facing=west,lit=true": {
+      "model": "jineric:block/kiln_shattered_on",
       "y": 270
     }
   }

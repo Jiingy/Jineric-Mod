@@ -3,6 +3,6 @@
   "textures": {
     "front": "jineric:block/kiln_front",
     "side": "jineric:block/kiln_side",
-    "top": "jineric:block/kiln_top"
+    "top": "jineric:block/kiln_end"
   }
 }

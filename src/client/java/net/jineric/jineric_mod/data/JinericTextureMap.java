@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
-public class JinericTextureMap {
+public class JinericTextureMap extends TextureMapping {
 	
 	public static TextureMapping bareSideEnd(Block side, Block end) {
 		return new TextureMapping().put(TextureSlot.SIDE, TextureMapping.getBlockTexture(side)).put(TextureSlot.END, TextureMapping.getBlockTexture(end));
@@ -71,6 +71,13 @@ public class JinericTextureMap {
 				.put(TextureSlot.END, TextureMapping.getBlockTexture(blockTopFix != null ? blockTopFix.getBaseBlock() : blockFamily.getBaseBlock(), "_top"))
 				.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(baseBlock))
 				.put(JinericTextureKey.SIDE_SHORT, JinericTextureMap.getMcSubIdToJineric(baseBlock, "_short"));
+	}
+
+	public static TextureMapping deterioratingFurnace(Block furnace, String suffix) {
+		return new TextureMapping()
+				.put(TextureSlot.FRONT, getBlockTexture(furnace, "_front" + suffix))
+				.put(TextureSlot.SIDE, getBlockTexture(furnace, "_side"))
+				.put(TextureSlot.END, getBlockTexture(furnace, "_end"));
 	}
 	
 	public static Material getMcSubIdToJineric(Block block, String suffix) {

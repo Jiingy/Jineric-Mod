@@ -2,10 +2,13 @@ package net.jineric.jineric_mod.data.generation.providers;
 
 import jingy.jineric.base.JinericMain;
 import jingy.jineric.block.JinericBlocks;
+import jingy.jineric.block.KilnBlock;
 import jingy.jineric.data.family.EquipmentFamilies;
 import jingy.jineric.data.family.EquipmentFamily;
 import jingy.jineric.data.family.JinericBlockFamilies;
 import jingy.jineric.item.JinericItems;
+import jingy.jineric.world.level.block.state.properties.Deterioration;
+import jingy.jineric.world.level.block.state.properties.JmBlockStateProperties;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.jineric.jineric_mod.data.BlockStateCreators;
@@ -17,7 +20,10 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.CustomModelDataProperty;
@@ -31,6 +37,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,7 +53,12 @@ public class JinericModelProvider extends FabricModelProvider {
 	public Consumer<BlockModelDefinitionGenerator> blockStateOutput;
 	private ItemModelOutput itemModelOutput;
 	private BiConsumer<Identifier, ModelInstance> modelOutput;
-
+	public static final PropertyDispatch<VariantMutator> DETERIORATION = PropertyDispatch.modify(JmBlockStateProperties.DETERIORATION)
+//			.select(Deterioration.NONE, VariantMutator.MODEL.)
+//			.select(Deterioration.CHIPPED, )
+//			.select(Deterioration.CRACKED, )
+//			.select(Deterioration.SHATTERED, )
+			;
 
 	public JinericModelProvider(FabricPackOutput output) {
 		super(output);
@@ -71,14 +83,14 @@ public class JinericModelProvider extends FabricModelProvider {
 		bmg.createRotatedPillarWithHorizontalVariant(JinericBlocks.STICK_BLOCK, TexturedModel.COLUMN, TexturedModel.COLUMN_HORIZONTAL);
 		bmg.createTrivialBlock(JinericBlocks.PAPER_BLOCK, TexturedModel.COLUMN);
 		bmg.createTrivialBlock(JinericBlocks.BLAZE_ROD_BLOCK, TexturedModel.COLUMN);
-		bmg.createFurnace(JinericBlocks.REFINERY, TexturedModel.ORIENTABLE_ONLY_TOP);
-		bmg.createFurnace(JinericBlocks.KILN, TexturedModel.ORIENTABLE_ONLY_TOP);
 		bmg.createCampfires(JinericBlocks.REDSTONE_CAMPFIRE);
 		bmg.createLantern(JinericBlocks.REDSTONE_LANTERN);
 		bmg.registerSimpleTintedItemModel(JinericBlocks.GRASS_BLOCK, ModelLocationUtils.getModelLocation(JinericBlocks.GRASS_BLOCK), new GrassColorSource());
 		bmg.createRotatedPillarWithHorizontalVariant(JinericBlocks.STONE_BRICK_PILLAR, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT);
 		bmg.createRotatedPillarWithHorizontalVariant(JinericBlocks.TUFF_BRICK_PILLAR, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT);
 		bmg.createRotatedPillarWithHorizontalVariant(JinericBlocks.DRIPSTONE_BRICK_PILLAR, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT);
+		bmg.createFurnace(JinericBlocks.REFINERY, TexturedModel.ORIENTABLE_ONLY_TOP);
+		this.createDeterioratingFurnace(JinericBlocks.KILN);
 		this.registerCubeBottomTopSet(JinericBlockFamilies.SOUL_SANDSTONE, bmg);
 		this.registerChiseledBlock(JinericBlockFamilies.SOUL_SANDSTONE, JinericBlocks.SMOOTH_SOUL_SANDSTONE, bmg);
 		this.registerCubeColumnBlockSet(JinericBlockFamilies.CUT_SANDSTONE, JinericBlockFamilies.SANDSTONE, bmg);
@@ -238,7 +250,20 @@ public class JinericModelProvider extends FabricModelProvider {
 			this.registerBookshelf(checkedBlock, plank, bsmg);
 		}
 	}
-	
+
+	public final void createDeterioratingFurnace(final Block furnace) {
+		this.blockStateOutput.accept(
+				MultiVariantGenerator.dispatch(furnace)
+						.with(PropertyDispatch.initial(KilnBlock.DETERIORATION, BlockStateProperties.LIT).generate((deterioration, lit) -> {
+							String suffix = (!deterioration.equals(Deterioration.NONE) ? "_" + deterioration.getSerializedName() : "") + (lit ? "_on" : "");
+							return plainVariant(ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(
+									furnace, suffix, JinericTextureMap.deterioratingFurnace(furnace, suffix), this.modelOutput
+							));
+						}))
+						.with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
+				);
+	}
+
 	public void registerCubeBottomTopSet(BlockFamily blockFamily, BlockModelGenerators bsmg) {
 		TextureMapping textureMap = JinericTextureMap.topBottomShort(blockFamily);
 		this.registerBlock(blockFamily.getBaseBlock(), ModelTemplates.CUBE_BOTTOM_TOP, textureMap, bsmg);
