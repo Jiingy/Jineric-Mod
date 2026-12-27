@@ -53,8 +53,8 @@ public class KilnBlock extends AbstractFurnaceBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(DETERIORATION);
 		super.createBlockStateDefinition(builder);
+		builder.add(DETERIORATION);
 	}
 
 	@Override
